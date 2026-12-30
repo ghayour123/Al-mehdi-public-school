@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.pgdata
+storage
+backups
+test-results
+playwright-report
+next-env.d.ts
+*.tsbuildinfo
+src/generated

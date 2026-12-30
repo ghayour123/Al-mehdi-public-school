@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens. Navy ink, marigold, teal and warm ivory. The arch (mehrab) is the signature shape. */
+:root {
+  color-scheme: light;
+  --bg: #faf7f0; --surface: #ffffff; --surface-2: #f4f0e6; --line: #e7e0d1;
+  --ink: #101a36; --muted: #555e7a;
+  --brand: #1d3170; --brand-strong: #132356; --brand-soft: #e9edf9; --on-brand: #ffffff;
+  --accent: #955505; --accent-soft: #fdf0d5; --gold: #f3b23e; --on-gold: #231502;
+  --teal: #0c6f66; --teal-soft: #dff2ee; --chart: #3552b4; --night: #0c1634; --night-2: #152552;
+  --good: #11744a; --good-soft: #e0f3e8; --bad: #b42318; --bad-soft: #fdebea; --warn: #8a5a06; --warn-soft: #fdf1d3;
+  --shadow: 0 1px 2px rgb(16 26 54 / .05), 0 14px 36px -20px rgb(16 26 54 / .22);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1024; --surface: #121a34; --surface-2: #1a2443; --line: #2a365c;
+  --ink: #eef0f8; --muted: #a5adc8;
+  --brand: #9db1f7; --brand-strong: #bcc9fa; --brand-soft: #222f5c; --on-brand: #0a1024;
+  --accent: #f5bd60; --accent-soft: #3a2c10; --gold: #f3b23e; --on-gold: #231502;
+  --teal: #56d0bf; --teal-soft: #103a36; --chart: #7b94ec; --night: #060b1c; --night-2: #111c40;
+  --good: #55cf90; --good-soft: #10331f; --bad: #ff8f85; --bad-soft: #3d1917; --warn: #f2c264; --warn-soft: #382a0c;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 14px 36px -20px rgb(0 0 0 / .7);
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-surface2: var(--surface-2); --color-line: var(--line);
+  --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-brand: var(--brand); --color-brand-strong: var(--brand-strong); --color-brand-soft: var(--brand-soft); --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent); --color-accent-soft: var(--accent-soft); --color-gold: var(--gold); --color-on-gold: var(--on-gold);
+  --color-teal: var(--teal); --color-teal-soft: var(--teal-soft); --color-chart: var(--chart); --color-night: var(--night); --color-night2: var(--night-2);
+  --color-good: var(--good); --color-good-soft: var(--good-soft); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn); --color-warn-soft: var(--warn-soft);
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader Variable", ui-serif, Georgia, serif;
+  --shadow-card: var(--shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+.font-display { font-optical-sizing: auto; letter-spacing: -0.012em; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@layer components {
+  .btn, .btn-primary, .btn-secondary, .btn-danger, .btn-gold, .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:opacity-60 disabled:cursor-wait cursor-pointer; }
+  .btn:active, .btn-primary:active, .btn-secondary:active, .btn-gold:active, .btn-ghost:active { transform: translateY(1px); }
+  .btn-primary { @apply bg-brand text-on-brand hover:bg-brand-strong shadow-sm; }
+  .btn-secondary { @apply border border-line bg-surface text-ink hover:border-brand/40 hover:bg-surface2; }
+  .btn-danger { @apply border border-bad/30 bg-bad-soft text-bad hover:border-bad; }
+  .btn-gold { @apply bg-gold text-on-gold shadow-sm hover:brightness-105 hover:shadow-md; }
+  .btn-ghost { @apply border border-white/30 text-white hover:bg-white/10; }
+  .btn-lg { @apply px-7 py-3.5 text-[0.95rem]; }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+  .card { @apply rounded-[1.25rem] border border-line bg-surface shadow-card; }
+  .input { @apply w-full min-w-0 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/15; }
+  .label { @apply mb-1.5 block text-xs font-semibold text-muted; }
+  .link { @apply font-semibold text-brand underline-offset-4 hover:underline; }
+  .eyebrow { @apply flex items-center gap-2.5 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-accent; }
+  .eyebrow::before { content: ""; width: 1.75rem; height: 2px; background: var(--gold); }
+  .arch { border-radius: 999px 999px 1.25rem 1.25rem; }
+  .icon-tile { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply whitespace-nowrap border-b border-line bg-surface2/60 px-4 py-3 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted; }
+  .table td { @apply border-b border-line/70 px-4 py-3.5 align-middle; }
+  .table tbody tr { transition: background-color .15s; }
+  .table tbody tr:hover { background: color-mix(in oklab, var(--brand-soft) 55%, transparent); }
+  .table tbody tr:last-child td { border-bottom: 0; }
+}
+
+/* On small screens rows become labelled cards instead of a shrunken table. */
+@media (max-width: 700px) {
+  .table.stack thead { display: none; }
+  .table.stack tr { display: block; border-bottom: 1px solid var(--line); padding: .6rem 0; }
+  .table.stack td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 0; padding: .3rem 1rem; text-align: right; }
+  .table.stack td::before { content: attr(data-label); font-size: .72rem; font-weight: 600; color: var(--muted); text-align: left; text-transform: uppercase; }
+  .table.stack td:empty { display: none; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes shimmer { 50% { opacity: .45; } }
+.skeleton { background: var(--surface-2); border-radius: 1rem; animation: shimmer 1.4s infinite; }
+dialog { margin: auto; color: var(--ink); background: transparent; max-width: min(42rem, calc(100vw - 1.5rem)); width: 100%; }
+dialog::backdrop { background: rgb(5 15 11 / .55); backdrop-filter: blur(3px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media print {
+  :root, [data-theme="dark"] { --bg: #fff; --surface: #fff; --surface-2: #fff; --ink: #000; --muted: #333; --line: #bbb; --brand: #07503b; --shadow: none; }
+  .no-print { display: none !important; }
+}
+
+/* Geometric star lattice, a nod to Punjab tilework, used on dark panels. */
+.pattern { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='white' stroke-width='1'%3E%3Cpath d='M36 6l9 21 21 9-21 9-9 21-9-21-21-9 21-9z'/%3E%3Ccircle cx='36' cy='36' r='11'/%3E%3C/svg%3E"); }
+
+/* Scroll reveal and page entrance. Progressive: without support everything is simply visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
+  }
+}
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+.page-in { animation: page-in .35s ease both; }
+.zoom img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.zoom:hover img { transform: scale(1.05); }
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: .1rem; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform .25s; }
+.nav-link:hover::after, .nav-link[data-on="true"]::after { transform: scaleX(1); }
